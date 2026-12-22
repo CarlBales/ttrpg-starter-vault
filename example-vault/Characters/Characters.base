@@ -1,0 +1,40 @@
+filters:
+  and:
+    - type == "character"
+    - '!file.inFolder("_Templates")'
+formulas:
+  waited: if(wants_served, wants_served, "000")
+properties:
+  file.name:
+    displayName: Name
+  note.player:
+    displayName: Player
+  note.about:
+    displayName: About
+  note.wants:
+    displayName: Wants
+  note.wants_served:
+    displayName: Last served
+views:
+  - type: table
+    name: Wants
+    filters:
+      and:
+        - status == "active"
+    order:
+      - file.name
+      - wants_served
+      - wants
+      - player
+    sort:
+      - property: formula.waited
+        direction: ASC
+    columnSize:
+      note.wants: 420
+  - type: table
+    name: All
+    order:
+      - file.name
+      - player
+      - about
+      - status

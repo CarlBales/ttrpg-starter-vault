@@ -1,0 +1,46 @@
+filters:
+  and:
+    - type == "thread"
+    - '!file.inFolder("_Templates")'
+properties:
+  file.name:
+    displayName: Name
+  note.about:
+    displayName: About
+  note.next_step:
+    displayName: If nobody stops it
+  note.state:
+    displayName: State
+views:
+  - type: table
+    name: Threats
+    filters:
+      and:
+        - state == "threat"
+    order:
+      - file.name
+      - about
+      - next_step
+    columnSize:
+      note.about: 300
+      note.next_step: 300
+  - type: table
+    name: Other threads
+    filters:
+      and:
+        - state != "threat"
+        - state != "resolved"
+    order:
+      - file.name
+      - state
+      - about
+    columnSize:
+      note.about: 400
+  - type: table
+    name: Resolved
+    filters:
+      and:
+        - state == "resolved"
+    order:
+      - file.name
+      - about

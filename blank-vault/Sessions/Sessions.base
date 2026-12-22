@@ -1,0 +1,44 @@
+filters:
+  and:
+    - '!file.inFolder("_Templates")'
+properties:
+  file.name:
+    displayName: Name
+  note.session:
+    displayName: Session
+  note.date:
+    displayName: Date
+  note.about:
+    displayName: About
+views:
+  - type: table
+    name: Next
+    filters:
+      and:
+        - status == "next"
+    order:
+      - file.name
+      - session
+  - type: table
+    name: Status
+    filters:
+      and:
+        - type == "status"
+        - status == "current"
+    order:
+      - file.name
+      - session
+  - type: table
+    name: Played
+    filters:
+      and:
+        - type == "record"
+    order:
+      - file.name
+      - date
+      - about
+    sort:
+      - property: session
+        direction: DESC
+    columnSize:
+      note.about: 400

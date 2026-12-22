@@ -1,0 +1,10 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "session": "text",
+    "wants": "text",
+    "wants_served": "text",
+    "met": "text",
+    "date": "date"
+  }
+}

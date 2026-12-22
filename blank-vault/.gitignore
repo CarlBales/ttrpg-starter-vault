@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+.trash/
+.obsidian/workspace*.json
+.obsidian/graph.json
+# Rebuilt from the notes by _Tools/print_session.py
+_Tools/Print/

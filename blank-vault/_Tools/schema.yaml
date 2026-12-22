@@ -1,0 +1,52 @@
+# Note types and their properties. Source of truth: if a template or a note disagrees, this wins.
+# Checked by check.py. A list is the set of allowed values; "text" is anything; "link" is a [[Note]].
+# max_words counts what a reader sees. In a sheet, the GM's own ✎ notes don't count.
+
+types:
+  campaign:
+    optional: { system: text }
+
+  character:
+    required: { player: text, status: [active, away, retired, dead] }
+    optional:
+      about: text
+      wants: text          # from the player. Blank means ask; never guess it
+      wants_served: text   # the last session that gave them some, e.g. "001"
+      aliases: list
+
+  person:
+    required: { status: [alive, dead, missing, unknown], about: text }
+    optional: { wants: text, where: link, met: text, aliases: list }
+
+  place:
+    required: { about: text }
+    optional: { inside: link, aliases: list }
+
+  thread:
+    required: { state: [threat, open, waiting, resolved], about: text }
+    optional: { next_step: text, aliases: list }
+
+  prep:
+    max_words: 1000
+    required: { session: text, status: [next, played] }
+
+  run_sheet:
+    max_words: 500         # print_session.py is the real test: one printed page
+    required: { session: text, prep: link, status: [next, played] }
+
+  cast_sheet:
+    max_words: 500
+    required: { session: text, prep: link, status: [next, played] }
+
+  record:
+    required: { session: text, about: text }
+    optional: { date: date }
+
+  status:
+    max_words: 500
+    required: { session: text, status: [current, archived] }
+
+# Limits across the whole vault.
+limits:
+  threats: 3               # threads with state: threat
+  current_statuses: 1
