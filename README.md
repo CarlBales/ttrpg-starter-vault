@@ -1,9 +1,13 @@
-# Starter vault (work in progress)
+# TTRPG starter vault (work in progress)
+
+**An [Obsidian](https://obsidian.md) vault for game masters running a tabletop roleplaying game,** such as Dungeons & Dragons, Pathfinder or Blades in the Dark.
 
 > [!WARNING]
 > **This is a work in progress.** It hasn't been used at a real table yet. Notes, properties and tools will change without warning, and there's no upgrade path between versions. Try it on a copy, and don't move a campaign you care about into it yet.
 
-An [Obsidian](https://obsidian.md) vault for running a tabletop campaign, built around one session's cycle: plan it, run it, learn from it, plan the next.
+It's built around one session's cycle: plan it, run it, learn from it, plan the next. You get a prep template, a printable two-sided sheet to run the game from, and a way to carry what your players want into the next session.
+
+**Does it fit your game?** It has no rules text, and almost all of it works with any system. The exception is the fight card on the cast sheet, which has columns for AC, HP and hits. That suits D&D and Pathfinder. For a game like Blades in the Dark, change the columns or delete the card. The example is a D&D game.
 
 | Folder | What it is |
 |---|---|
@@ -40,6 +44,8 @@ An AI coding assistant can do the upkeep. `CLAUDE.md` tells it how, and what to 
 ## How it was made
 
 An AI coding assistant, Claude, wrote much of this vault, its tools and its invented example, under my direction.
+
+*Not affiliated with or endorsed by the publishers of any game named here.*
 
 ## License
 
