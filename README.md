@@ -41,7 +41,9 @@ An AI coding assistant can do the upkeep. `CLAUDE.md` tells it how, and what to 
 
 An AI coding assistant, Claude, wrote much of this vault, its tools and its invented example, under my direction.
 
-No license has been chosen yet.
+## License
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the license notice.
 
 ## Changing the vault itself
 
