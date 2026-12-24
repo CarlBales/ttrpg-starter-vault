@@ -24,6 +24,19 @@ SHARED = ["_Tools", "_Templates", ".obsidian/app.json", ".obsidian/core-plugins.
           ".obsidian/types.json", ".gitignore", "CLAUDE.md", "How This Vault Works.md", "Start Here.md", "Print Session.command",
           "Characters/Characters.base", "Threads/Threads.base", "Sessions/Sessions.base"]
 RUN, PREP = "Sessions/001 Run Sheet - The Toll.md", "Sessions/002 Prep - Supper with the Reeve.md"
+CAST = "Sessions/001 Cast Sheet - The Toll.md"
+SHEET = '---\ntype: run_sheet\nsession: "002"\nprep: "[[002 Prep - Supper with the Reeve]]"\nstatus: next\n---\n'
+READY = SHEET + """**Get them to:** the road
+**If it stalls:** a carriage comes
+**Start:** dusk
+
+## Characters
+
+- **[[Pim Harrable|Pim]]:** cooks
+- **[[Sister Oda|Oda]]:** prays
+- **[[Garrick Stoat|Garrick]]:** opens it
+"""
+SHEET_002 = "Sessions/002 Run Sheet - Supper with the Reeve.md"
 THREAD = "---\ntype: thread\nstate: threat\nabout: One more\n---\n"
 
 
@@ -68,6 +81,9 @@ BREAKS = [
     ("second current status", write("Sessions/002 Status.md", '---\ntype: status\nsession: "002"\nstatus: current\n---\n'), "2 current statuses"),
     ("broken link", append(PREP, "\n[[Nobody At All]]\n"), "link to a missing note"),
     ("broken heading", append(PREP, "\n[[Underbell#Nope]]\n"), "link to a missing heading"),
+    ("link to an alias, which Obsidian won't open", append(PREP, "\n[[Maud]]\n"), "use [[Maud Ferrin|Maud]]"),
+    ("link to the wrong folder", append(PREP, "\n[[Places/Maud Ferrin]]\n"), "link to a missing note"),
+    ("two sessions marked next", swap(RUN, "status: played", "status: next"), "more than one session is marked `next`"),
     ("two notes with one name", write("Places/Maud.md", "Hello\n"), "is also used by"),
     ("session number without quotes", swap(PREP, 'session: "002"', "session: 002"), "three digits in quotes"),
     ("value that isn't allowed", swap(PREP, "status: next", "status: soon"), "use one of: next, played"),
@@ -84,6 +100,39 @@ def try_break(case):
         edit(vault)
         code, output = check(vault)
     return f"catches: {name}", code == 1 and expected in output, output
+
+
+# What the next session still needs. These are reminders, so the checker still exits 0.
+REMINDERS = [
+    ("a run sheet that's ready", READY, None),
+    ("a character left off the run sheet", READY.replace("- **[[Garrick Stoat|Garrick]]:** opens it\n", ""), "no line for Garrick Stoat"),
+    ("an opening line left blank", READY.replace(" a carriage comes", ""), 'nothing after "If it stalls"'),
+    ("an opening line that's still the template's", READY.replace("dusk", "*(where they are)*"), 'nothing after "Start"'),
+]
+
+
+def try_reminder(case):
+    name, sheet, expected = case
+    with tempfile.TemporaryDirectory() as folder:
+        vault = Path(folder) / "vault"
+        shutil.copytree(EXAMPLE, vault)
+        write(SHEET_002, sheet)(vault)
+        code, output = check(vault)
+    if expected is None:
+        return f"stays quiet about: {name}", code == 0 and "still needs" not in output, output
+    return f"reminds about: {name}", code == 0 and expected in output and "isn't ready yet" in output, output
+
+
+def try_print_two_next():
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        vault = Path(folder) / "vault"
+        shutil.copytree(EXAMPLE, vault, ignore=shutil.ignore_patterns("Print"))
+        swap(RUN, "status: played", "status: next")(vault)
+        swap(CAST, "status: played", "status: next")(vault)
+        write(SHEET_002, READY)(vault)
+        code, output = run(vault, "./Print Session.command", "--no-open")
+        made = list((vault / "_Tools").rglob("*.pdf"))
+    return "print stops when two sessions are marked next", code != 0 and not made and "001 Run Sheet" in output, output
 
 
 def try_print(long):
@@ -114,7 +163,8 @@ def main():
         results.append((f"{vault.name} has no problems", code == 0, output))
     with ThreadPoolExecutor(max_workers=4) as pool:
         results += pool.map(try_break, BREAKS)
-    results += [try_print(False), try_print(True)]
+        results += pool.map(try_reminder, REMINDERS)
+    results += [try_print_two_next(), try_print(False), try_print(True)]
 
     for name, passed, detail in results:
         print(("ok    " if passed else "FAIL  ") + name + ("" if passed else "\n" + detail))

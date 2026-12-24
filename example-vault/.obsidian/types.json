@@ -4,6 +4,7 @@
     "session": "text",
     "wants": "text",
     "wants_served": "text",
+    "wish": "text",
     "met": "text",
     "date": "date"
   }

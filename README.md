@@ -1,4 +1,7 @@
-# Starter vault
+# Starter vault (work in progress)
+
+> [!WARNING]
+> **This is a work in progress.** It hasn't been used at a real table yet. Notes, properties and tools will change without warning, and there's no upgrade path between versions. Try it on a copy, and don't move a campaign you care about into it yet.
 
 An [Obsidian](https://obsidian.md) vault for running a tabletop campaign, built around one session's cycle: plan it, run it, learn from it, plan the next.
 
@@ -25,6 +28,20 @@ An [Obsidian](https://obsidian.md) vault for running a tabletop campaign, built 
 - To check for mistakes: uv, then `uv run _Tools/check.py` inside the vault
 
 An AI coding assistant can do the upkeep. `CLAUDE.md` tells it how, and what to leave to you.
+
+## Known problems
+
+- **Printing works only on a Mac** with Google Chrome and uv. Without Chrome it stops with a Python error.
+- **The checker misses some mistakes,** such as misspelled optional properties. It also rejects a few good notes: a person's `where` has to be a link, for example.
+- **The example contradicts itself in places,** such as whether the Reeve knows his ledger is gone.
+- **The steps above don't mention threads.** To track a danger, make a note in `Threads`, insert the *Thread* template and set `state` to `threat`.
+- **The word limits are first guesses,** and will move once the sheets have been used in play.
+
+## How it was made
+
+An AI coding assistant, Claude, wrote much of this vault, its tools and its invented example, under my direction.
+
+No license has been chosen yet.
 
 ## Changing the vault itself
 

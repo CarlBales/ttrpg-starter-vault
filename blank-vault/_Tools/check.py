@@ -12,12 +12,17 @@ It reports:
   - missing or empty properties, values that aren't allowed, and unknown note types (see schema.yaml)
   - prep, sheets and status pages over their word limit
   - more live threats, or more current statuses, than schema.yaml allows
+  - more than one session marked next
   - links to notes or headings that don't exist, and two notes with one name or alias
+
+It also lists what the next session still needs: an active character with no line on the run sheet, or an
+opening line (get them to, if it stalls, start) that's still blank. Those aren't mistakes, so they don't fail.
 
 It only reads. Templates are skipped, and so are notes with no properties.
 """
 
 import argparse
+import os
 import re
 import sys
 from collections import defaultdict
@@ -91,17 +96,38 @@ def heading_key(text):
     return re.sub(r"[\W_]+", " ", text).strip().lower()
 
 
+def find_note(target, path, names, aliases, files):
+    """Find what a link points to, the way Obsidian does. Return (note or None, what's wrong or None)."""
+    target = re.sub(r"\.md$", "", target.strip(), flags=re.IGNORECASE)
+    if not target:
+        return path, None
+    if target.startswith(("./", "../")):
+        target = os.path.relpath(path.parent / target, VAULT)
+    target = target.lstrip("/").lower()
+    found = [p for p in names.get(target.split("/")[-1], [])
+             if "/" not in target or f"/{p.relative_to(VAULT).with_suffix('')}".lower().endswith(f"/{target}")]
+    if found:
+        return found[0], None
+    if any(f"/{name}".endswith(f"/{target}") for name in files):
+        return None, None
+    if target in aliases:
+        return None, "alias"
+    return None, "missing"
+
+
 def check_links(notes):
-    problems, names, headings = [], defaultdict(list), {}
+    problems, names, aliases, headings = [], defaultdict(list), defaultdict(list), {}
     for path, (meta, body) in notes.items():
         headings[path] = {heading_key(h) for h in re.findall(r"^#+\s+(.+?)\s*$", body, re.MULTILINE)}
-        aliases = meta.get("aliases") if isinstance(meta, dict) else None
-        for name in {path.stem.lower(), *(str(a).lower() for a in aliases or [])}:
-            names[name].append(path)
-    for name, paths in names.items():
+        names[path.stem.lower()].append(path)
+        for alias in {str(a).lower() for a in (meta.get("aliases") if isinstance(meta, dict) else None) or []}:
+            if alias != path.stem.lower():
+                aliases[alias].append(path)
+    for name in {**names, **aliases}:
+        paths = sorted(names.get(name, []) + aliases.get(name, []))
         for path in paths[1:]:
             problems.append((path, f"the name `{name}` is also used by {paths[0].relative_to(VAULT)}"))
-    others = {p.name.lower() for p in VAULT.rglob("*") if p.is_file() and p.suffix != ".md"}
+    files = {str(p.relative_to(VAULT)).lower() for p in VAULT.rglob("*") if p.is_file() and p.suffix != ".md"}
     for path, (_, body) in notes.items():
         if path.name in AGENT_PAGES:
             continue
@@ -110,13 +136,38 @@ def check_links(notes):
         for raw in sorted(set(re.findall(r"\[\[([^\]\n]+)\]\]", text))):
             target = re.split(r"\\*\|", raw)[0].strip()
             name, _, heading = target.partition("#")
-            name = re.sub(r"\.md$", "", name.strip()).split("/")[-1].lower()
-            found = names.get(name, []) if name else [path]
-            if not found and name not in others:
+            found, wrong = find_note(name, path, names, aliases, files)
+            if wrong == "alias":
+                owner = aliases[name.strip().lower()][0].stem
+                problems.append((path, f"link to another name for a note: [[{target}]]. Obsidian won't open it; use [[{owner}|{name.strip()}]]"))
+            elif wrong:
                 problems.append((path, f"link to a missing note: [[{target}]]"))
-            elif found and heading and not heading.startswith("^") and heading_key(heading.split("#")[-1]) not in headings[found[0]]:
+            elif found and heading and not heading.startswith("^") and heading_key(heading.split("#")[-1]) not in headings[found]:
                 problems.append((path, f"link to a missing heading: [[{target}]]"))
     return problems
+
+
+OPENING = ("Get them to", "If it stalls", "Start")
+CHARACTERS = re.compile(r"^## Characters\s*$(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+
+
+def still_needed(notes):
+    """List what the next session's prep and run sheet are still missing. Not mistakes, just not ready."""
+    needed = []
+    active = [p for p, (m, _) in notes.items() if isinstance(m, dict) and m.get("type") == "character" and m.get("status") == "active"]
+    for path, (meta, body) in notes.items():
+        if not isinstance(meta, dict) or meta.get("status") != "next" or meta.get("type") not in ("prep", "run_sheet"):
+            continue
+        for label in OPENING:
+            line = re.search(rf"^\*\*{label}:\*\*(.*)$", body, re.MULTILINE)
+            if not line or not re.sub(r"\*\([^)]*\)\*", "", line.group(1)).strip():
+                needed.append(f"{path.stem}: nothing after \"{label}\"")
+        if meta["type"] == "run_sheet":
+            section = CHARACTERS.search(body)
+            links = {re.split(r"[|#\\]", raw)[0].strip().split("/")[-1].lower()
+                     for raw in re.findall(r"\[\[([^\]\n]+)\]\]", section.group(1) if section else "")}
+            needed += [f"{path.stem}: no line for {p.stem}, unless they're not playing" for p in active if p.stem.lower() not in links]
+    return needed
 
 
 def main():
@@ -143,6 +194,14 @@ def main():
         if len(found) > limit:
             problems.append((VAULT, f"{len(found)} {what}, limit {limit}: {', '.join(p.stem for p in found)}"))
 
+    waiting = defaultdict(list)
+    for path, (meta, _) in notes.items():
+        if isinstance(meta, dict) and meta.get("type") in ("prep", "run_sheet", "cast_sheet") and meta.get("status") == "next":
+            waiting[str(meta.get("session"))].append(path.stem)
+    if len(waiting) > 1:
+        problems.append((VAULT, "more than one session is marked `next`; set the ones you've played to `played`: "
+                         + ", ".join(name for _, names in sorted(waiting.items()) for name in sorted(names))))
+
     last = None
     for path, problem in sorted(problems, key=lambda item: str(item[0])):
         if path != last:
@@ -154,6 +213,12 @@ def main():
     if blank:
         print(f"\nTo ask players: what does their character want? Blank for {', '.join(blank)}.")
 
+    needed = still_needed(notes)
+    if needed:
+        print("\nBefore you play, the next session still needs:")
+        for line in needed:
+            print(f"  {line}")
+
     undecided = [(p, line.strip()) for p, (_, body) in notes.items() if p.name not in GUIDES
                  for line in body.splitlines() if re.search(r"\bTK\b", line) and "what's undecided TK" not in line]
     print(f"\nUndecided (TK): {len(undecided)} lines." + ("" if args.tk or not undecided else " Add --tk to list them."))
@@ -161,7 +226,8 @@ def main():
         for path, line in undecided:
             print(f"  {path.stem}: {line[:140]}")
 
-    print(f"Checked {len(notes)} notes: {len(problems) or 'no'} problem{'' if len(problems) == 1 else 's'}.")
+    print(f"Checked {len(notes)} notes: {len(problems) or 'no'} problem{'' if len(problems) == 1 else 's'}."
+          + (" The next session isn't ready yet; see above." if needed else ""))
     sys.exit(1 if problems else 0)
 
 

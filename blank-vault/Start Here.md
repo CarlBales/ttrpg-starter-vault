@@ -12,7 +12,7 @@ To print the sheets, double-click `Print Session` in this folder, in Finder.
 
 ## What the characters want
 
-*From the players. Whoever has waited longest comes first; blank means not yet.*
+*From the players. Whoever has waited longest comes first; blank means not yet. A wish stays here until a session serves it.*
 
 ![[Characters.base#Wants]]
 

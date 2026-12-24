@@ -21,11 +21,11 @@ status: next
 
 ## For the Characters
 
-| Who | Wants | Tonight |
-|---|---|---|
-| [[Pim Harrable\|Pim]] | A meal somebody remembers | Cooks for the Reeve. **This is Pim's scene** |
-| [[Garrick Stoat\|Garrick]] | His captain's forgiveness | Her jar is on the boat. Does he open it? |
-| [[Sister Oda\|Oda]] | To know whose voice answers her | The town wants another prayer. The bell joins in |
+| Who | Wants | Wish | Tonight |
+|---|---|---|---|
+| [[Pim Harrable\|Pim]] | A meal somebody remembers | To win people over with food | Cooks for the Reeve. **This is Pim's scene** |
+| [[Garrick Stoat\|Garrick]] | His captain's forgiveness | More of the captain | Her jar is on the boat. Does he open it? |
+| [[Sister Oda\|Oda]] | To know whose voice answers her | A proper fight | The boat, first thing. Then the town wants another prayer. The bell joins in |
 
 ## Scenes
 

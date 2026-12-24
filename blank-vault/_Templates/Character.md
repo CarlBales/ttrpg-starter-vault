@@ -5,6 +5,7 @@ status: active
 about:
 wants:
 wants_served:
+wish:
 aliases: []
 ---
 

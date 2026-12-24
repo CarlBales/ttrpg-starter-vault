@@ -8,7 +8,7 @@ Turn a session's run sheet and cast sheet into one PDF: run sheet on the front, 
 Edit the notes in Obsidian, then run this again. The PDF is always rebuilt from the notes, so never edit it.
 The easy way is to double-click "Print Session.command" in the vault folder. By hand:
 
-  uv run _Tools/print_session.py          # the next session
+  uv run _Tools/print_session.py          # the next session. Stops if two are marked next
   uv run _Tools/print_session.py 002      # a given session
   ... --no-open                           # build it without opening it
 
@@ -71,17 +71,23 @@ def read_note(path):
 
 
 def find_sheets(session):
-    """Return {type: path} for one session: the one asked for, or the earliest still marked next."""
-    sheets = {}
+    """Return {type: path} for one session: the one asked for, or the only one marked next."""
+    sheets, waiting = {}, {}
     for path in (VAULT / "Sessions").rglob("*.md"):
         meta, _ = read_note(path)
+        if meta.get("type") in ("prep", *SIDES) and meta.get("status") == "next":
+            waiting.setdefault(str(meta.get("session")), []).append(path.stem)
         if meta.get("type") in SIDES:
             sheets.setdefault(str(meta.get("session")), {})[meta["type"]] = (path, meta.get("status"))
     if not session:
-        waiting = sorted(s for s, v in sheets.items() if v.get("run_sheet", (0, 0))[1] == "next")
-        if not waiting:
+        if len(waiting) > 1:
+            notes = "\n".join(f"  {name}" for _, names in sorted(waiting.items()) for name in sorted(names))
+            sys.exit(f"Nothing printed: more than one session is marked `status: next`.\n{notes}\n"
+                     "Set the ones you've played to `played`, then print again.")
+        ready = [s for s in waiting if sheets.get(s, {}).get("run_sheet", (0, 0))[1] == "next"]
+        if not ready:
             sys.exit("No run sheet is marked `status: next`. Name a session, for example: 001")
-        session = waiting[0]
+        session = ready[0]
     if "run_sheet" not in sheets.get(session, {}):
         sys.exit(f"No run sheet found for session {session}.")
     return session, {kind: path for kind, (path, _) in sheets[session].items()}

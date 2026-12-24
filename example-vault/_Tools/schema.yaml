@@ -12,6 +12,7 @@ types:
       about: text
       wants: text          # from the player. Blank means ask; never guess it
       wants_served: text   # the last session that gave them some, e.g. "001"
+      wish: text           # what the player asked for more of. Stays until a session serves it
       aliases: list
 
   person:

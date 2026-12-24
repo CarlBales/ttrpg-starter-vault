@@ -5,6 +5,7 @@ status: active
 about: Travelling cook with a cart and a grudge against bland food
 wants: To cook one meal that somebody remembers for the rest of their life
 wants_served:
+wish: To win people over with food
 aliases: [Pim]
 ---
 

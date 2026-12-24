@@ -18,9 +18,9 @@ status: next
 
 ## For the Characters
 
-| Who | Wants | Tonight |
-|---|---|---|
-| | | *(a choice, a temptation or a question)* |
+| Who | Wants | Wish | Tonight |
+|---|---|---|---|
+| | | | *(a choice, a temptation or a question)* |
 
 ## Scenes
 

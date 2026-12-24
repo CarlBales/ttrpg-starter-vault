@@ -15,6 +15,8 @@ properties:
     displayName: Wants
   note.wants_served:
     displayName: Last served
+  note.wish:
+    displayName: Wish
 views:
   - type: table
     name: Wants
@@ -25,12 +27,14 @@ views:
       - file.name
       - wants_served
       - wants
+      - wish
       - player
     sort:
       - property: formula.waited
         direction: ASC
     columnSize:
-      note.wants: 420
+      note.wants: 320
+      note.wish: 240
   - type: table
     name: All
     order:

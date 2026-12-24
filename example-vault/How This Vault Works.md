@@ -18,8 +18,8 @@ To make a note, create it, then run *Insert template* from the command palette.
 
 ### Before: prep
 
-1. **Read** the latest status, what the characters want, and the last record's stars and wishes.
-2. **Start from a want.** At least one scene serves one, ideally for whoever has waited longest.
+1. **Read** the latest status, the last record's stars, and what the characters want and wish for, on [[Start Here]].
+2. **Start from a want or a wish.** At least one scene serves one, ideally for whoever has waited longest.
 3. **Say where the night is going.** *Get them to* names something they can leave with and how it moves the larger story. *If it stalls* brings it to them. It isn't a script for how they get there.
 4. **Open with something already happening.**
 5. **Write about ten secrets.** A secret can move, but someone is always ready to say it. Carry over the ones that didn't come out and still matter.
@@ -48,7 +48,7 @@ Then double-click `Print Session`. To change anything, edit the note and do it a
 
 1. **Write the record** from the sheets and the GM's notes, including what prep was used, ignored or missing.
 2. **Update what changed:** people, places, threads. Move each live threat on a step if nobody stopped it.
-3. **Update the characters:** add the true thing. If they got some of what they want, set `wants_served` to this session. Change `wants` only when the player says so.
+3. **Update the characters:** add the true thing. If they got some of what they want, set `wants_served` to this session. Change `wants` only when the player says so. Put their wish in `wish`: clear it once a session serves it, and until then keep it, even if they add another.
 4. **Write a new status** and set the old one to `archived`.
 5. **Set the prep and sheets to `played`.**
 
@@ -75,4 +75,4 @@ Then double-click `Print Session`. To change anything, edit the note and do it a
 
 ## Checking
 
-`uv run _Tools/check.py` looks for missing properties, broken links, pages over their limit and a fourth live threat. Add `--tk` to list everything undecided.
+`uv run _Tools/check.py` looks for missing properties, broken links, pages over their limit, a fourth live threat, and two sessions marked `next`. It also lists what the next session still needs, such as a character with no line on the run sheet. Add `--tk` to list everything undecided.

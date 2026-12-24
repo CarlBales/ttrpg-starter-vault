@@ -5,6 +5,7 @@ status: active
 about: Priest of a temple that closed around her
 wants: To find out whose voice answers when she prays
 wants_served: "001"
+wish: A proper fight
 aliases: [Oda]
 ---
 

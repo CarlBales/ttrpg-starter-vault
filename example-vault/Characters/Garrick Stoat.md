@@ -5,6 +5,7 @@ status: active
 about: Soldier who walked away from his post
 wants: To hear his old captain say it was all right to leave
 wants_served:
+wish: More of the captain
 aliases: [Garrick]
 ---
 
