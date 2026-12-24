@@ -2,11 +2,11 @@
 type: status
 session: "000"
 status: current
+about:
 ---
 
 # {{title}}
 
-**The party is:** *(where, and in what state)*
 **They're trying to:**
 **The larger story is waiting on:**
 

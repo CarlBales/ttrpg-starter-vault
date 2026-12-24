@@ -1,7 +1,7 @@
 ---
 type: thread
 state: threat
-about: Every jar sold leaves the bridge short, so it takes more from the next person
+about: Every jar sold leaves the bridge short, so it takes more
 next_step: People crossing forget the way home
 aliases: []
 ---

@@ -10,7 +10,7 @@ status: played
 
 **Get them to:** the empty shelves in [[Maud Ferrin]]'s cellar. That turns "the bridge is hungry" into "someone is stealing", which is the larger story.
 **If it stalls:** Maud comes to them, with a jar that has one of their names on it.
-**Start:** morning market in [[Underbell]]. The baker thanks Pim for the best meal of her life. Pim has never seen her before.
+**Start:** Wednesday morning, the market in [[Underbell]]. The baker thanks Pim for the best meal of her life. Pim has never seen her before.
 
 ## Decide First
 
@@ -43,7 +43,7 @@ The baker's thanks. Then a carter asks the same baker for her name, twice. Half 
 
 ### 3. The Ferry Steps
 
-Carters load jars after dark. A fight, if they want one.
+Carters load jars after dark, for a boat that leaves on Thursday. A fight, if they want one.
 
 ### 4. The bell
 
@@ -55,7 +55,7 @@ It rings once for each jar loaded. Oda hears a word in it.
 |---|---|---|
 | Forty jars are gone from the cellar | Maud, or the dust on the shelves | [[The Reeve Sells the Jars]] |
 | The bridge takes more when it's short | Maud; the baker, from her gran | [[The Bridge Takes More]] |
-| Carters come on Thursdays, after dark | [[Hobb the Ferryman]]; the baker | [[The Ferry Steps]] |
+| Carters load a boat after dark. It leaves on Thursdays | [[Hobb the Ferryman]]; the baker | [[The Ferry Steps]] |
 | The school roof cost more than the town has | The schoolteacher; a proud roofer | [[Reeve Astley]] |
 | The bell is older than the bridge | Hobb; an inscription in the cellar | [[The Bell Under the River]] |
 | A stolen memory feels like somebody else's when you get it back | Maud; the baker | What the jars cost |

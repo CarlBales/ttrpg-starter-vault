@@ -21,5 +21,5 @@ aliases: []
 ## Ways to Find Out
 
 1. His ledger.
-2. [[Hobb the Ferryman]] sees the carters on Thursdays.
+2. [[Hobb the Ferryman]] sees the carters at night.
 3. The new school roof, which cost more than the town has.

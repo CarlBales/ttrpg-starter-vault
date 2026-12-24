@@ -32,9 +32,12 @@ views:
     sort:
       - property: formula.waited
         direction: ASC
+    rowHeight: medium
     columnSize:
-      note.wants: 320
-      note.wish: 240
+      file.name: 105
+      note.wants_served: 110
+      note.wants: 240
+      note.wish: 160
   - type: table
     name: All
     order:

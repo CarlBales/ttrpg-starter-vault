@@ -10,7 +10,9 @@ status: next
 
 **Get them to:** the road to Oxcombe, with the jars or behind them. That takes the story from who's selling to who's buying.
 **If it stalls:** the Gentleman's empty carriage arrives for them, with the door open.
-**Start:** Thursday, dusk, [[The Ferry Steps]]. The boat is already half loaded, and a carter has just dropped a jar. *(Idris asked for a proper fight. It's the one they missed last time.)*
+**Start:** Thursday, dusk, [[The Ferry Steps]]. The boat is nearly loaded, and a carter has just dropped a jar. The bell has been silent since it said Oda's name. Now it says it again. *(Idris asked for a proper fight. It's the one they missed last time.)*
+
+**Since last time:** once the Reeve missed his ledger, he had the last twenty jars taken from Maud's cellar before dawn. The captain's went with them. Nobody could say where until now.
 
 ## Decide First
 

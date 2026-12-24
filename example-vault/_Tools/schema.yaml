@@ -1,5 +1,8 @@
 # Note types and their properties. Source of truth: if a template or a note disagrees, this wins.
-# Checked by check.py. A list is the set of allowed values; "text" is anything; "link" is a [[Note]].
+# Checked by check.py. A list in brackets is the set of allowed values. Otherwise:
+#   text = one line     session = three digits in quotes, "001"     link = "[[Note]]", and nothing else
+#   list = [one, two]   date = 2026-01-31                           any = anything, including a "[[Note]]"
+# A GM can add other properties. The checker only objects to one that looks like a misspelling.
 # max_words counts what a reader sees. In a sheet, the GM's own ✎ notes don't count.
 
 types:
@@ -11,17 +14,17 @@ types:
     optional:
       about: text
       wants: text          # from the player. Blank means ask; never guess it
-      wants_served: text   # the last session that gave them some, e.g. "001"
+      wants_served: session  # the last session that gave them some
       wish: text           # what the player asked for more of. Stays until a session serves it
       aliases: list
 
   person:
     required: { status: [alive, dead, missing, unknown], about: text }
-    optional: { wants: text, where: link, met: text, aliases: list }
+    optional: { wants: text, where: any, met: session, aliases: list }
 
   place:
     required: { about: text }
-    optional: { inside: link, aliases: list }
+    optional: { inside: any, aliases: list }
 
   thread:
     required: { state: [threat, open, waiting, resolved], about: text }
@@ -29,25 +32,25 @@ types:
 
   prep:
     max_words: 1000
-    required: { session: text, status: [next, played] }
+    required: { session: session, status: [next, played] }
 
   run_sheet:
-    max_words: 500         # print_session.py is the real test: one printed page
-    required: { session: text, prep: link, status: [next, played] }
+    max_words: 700         # about what fits on a page at 9.5 pt. print_session.py is the real test
+    required: { session: session, prep: link, status: [next, played] }
 
   cast_sheet:
-    max_words: 500
-    required: { session: text, prep: link, status: [next, played] }
+    max_words: 500         # fewer, because short lines and tables take more room
+    required: { session: session, prep: link, status: [next, played] }
 
   record:
-    required: { session: text, about: text }
+    required: { session: session, about: text }
     optional: { date: date }
 
   status:
     max_words: 500
-    required: { session: text, status: [current, archived] }
+    required: { session: session, status: [current, archived], about: text }  # about: where the party is
 
 # Limits across the whole vault.
 limits:
-  threats: 3               # threads with state: threat
+  threats: 3               # threads with state: threat, and threats listed on one page
   current_statuses: 1

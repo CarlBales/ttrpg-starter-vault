@@ -11,7 +11,7 @@ aliases: [Tobin Astley, the Reeve]
 # Reeve Astley
 
 **Tell:** offers you a seat, then stands.
-**Has over the party:** nothing yet. He'll soon know his ledger is gone.
+**Has over the party:** he can guess who has his ledger, and the town would take his word.
 **Will say:** that the money mended the school roof. That's true.
 
 ## What's Happened

@@ -14,16 +14,18 @@ about: The party found the empty shelves, stole the Reeve's ledger, and heard th
 
 Hattie the baker thanked [[Pim Harrable|Pim]] for a meal that Pim couldn't remember cooking. Asking around the market, the party found that half the town had lost something small. A proud roofer told them what the school roof cost.
 
-At [[The Toll House]], [[Garrick Stoat|Garrick]] told [[Maud Ferrin|Maud]] why he left his post. She showed them the cellar: forty clean circles in the dust, and one jar still there, labelled "Capt. Brindle".
+At [[The Toll House]], [[Garrick Stoat|Garrick]] told [[Maud Ferrin|Maud]] why he left his post. She showed them the cellar: forty clean circles in the dust and, among the jars still there, one labelled "Capt. Brindle". She asked him to leave it with her one more night, and he did.
 
-They suspected [[Reeve Astley]] at once. [[Sister Oda|Oda]] led evening prayers under his window while Garrick took the ledger. It lists forty jars sold to a gentleman in Oxcombe, and twenty more for Thursday. The captain's is one of them.
+They suspected [[Reeve Astley]] at once. [[Sister Oda|Oda]] led evening prayers under his window while Garrick took the ledger. It lists forty jars sold to a gentleman in Oxcombe, and twenty more for Thursday. The captain's is one of the twenty.
 
-Pim cooked for [[Hobb the Ferryman|Hobb]], who wept. By morning he'd forgotten the soup.
+Pim cooked for [[Hobb the Ferryman|Hobb]], who'd come up to the market hungry. He wept. Within the hour he'd forgotten the soup.
+
+On the way to the bridge they passed the Reeve's window. It had a new lock on it.
 
 ## What Changed
 
 - **People:** the party met Maud, Hobb and the Reeve. Hattie is the baker.
-- **Places:** the Reeve has put a lock on his window.
+- **Places:** the Reeve has missed his ledger, and put a lock on his window.
 - **Threads:** [[The Bridge Takes More]] moved a step. [[The Reeve Sells the Jars]] is known. [[The Bell Under the River]] is open.
 
 ## The Players

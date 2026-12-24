@@ -12,8 +12,8 @@ aliases: [Hobb]
 
 **Tell:** asks your name every time.
 **Has over the party:** the only boat.
-**Will say:** that carters come on Thursdays, after dark.
+**Will say:** that carters load a boat after dark, and it leaves on Thursdays.
 
 ## What's Happened
 
-- 001: Pim made him soup. He wept, and by morning he'd forgotten it.
+- 001: Pim made him soup, up at the market. He wept, and within the hour he'd forgotten it.

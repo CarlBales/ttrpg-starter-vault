@@ -27,7 +27,9 @@ views:
         - status == "current"
     order:
       - file.name
-      - session
+      - about
+    columnSize:
+      note.about: 560
   - type: table
     name: Played
     filters:

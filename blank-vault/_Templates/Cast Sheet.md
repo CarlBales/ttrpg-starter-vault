@@ -5,7 +5,7 @@ prep: "[[000 Prep - Title]]"
 status: next
 ---
 
-# 000 Title: Cast Sheet
+# {{title}}
 
 ## Who Wants What
 

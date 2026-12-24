@@ -14,12 +14,13 @@ The easy way is to double-click "Print Session.command" in the vault folder. By 
 
 It writes _Tools/Print/Session NNN.pdf and:
   - links every [[note]] back to Obsidian, so clicking a name in the PDF opens it there
-  - prints what each character wants under their name, from `wants` in their note
+  - prints what each character wants under their name, from `wants` in their note, or a line to ask on if it's blank
   - shrinks the type a little if a sheet runs long, and stops with an error if it still won't fit one page
   - leaves a line to write on wherever a note has an empty pencil mark
   - warns if a name in the cast sheet's "Spare Names" is already used somewhere in the vault
 
-Needs Google Chrome, on a Mac.
+Needs Google Chrome, on a Mac. Without them, use Export to PDF in Obsidian, one sheet at a time. That works on any
+computer, but it doesn't add the wants or fit a sheet to one page.
 """
 
 import argparse
@@ -37,7 +38,8 @@ from pypdf import PdfReader, PdfWriter
 
 VAULT = Path(__file__).resolve().parent.parent
 OUT = VAULT / "_Tools" / "Print"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROMES = [folder / "Google Chrome.app/Contents/MacOS/Google Chrome" for folder in (Path("/Applications"), Path.home() / "Applications")]
+CHROME = next((path for path in CHROMES if path.exists()), None)
 SIDES = ("run_sheet", "cast_sheet")  # front, then back
 SIZES = (10.5, 10, 9.5, 9)  # points; below 9 it's hard to read at a table
 PENCIL = "✎"
@@ -86,7 +88,9 @@ def find_sheets(session):
                      "Set the ones you've played to `played`, then print again.")
         ready = [s for s in waiting if sheets.get(s, {}).get("run_sheet", (0, 0))[1] == "next"]
         if not ready:
-            sys.exit("No run sheet is marked `status: next`. Name a session, for example: 001")
+            played = max((s for s in sheets if "run_sheet" in sheets[s]), default=None)
+            sys.exit("Nothing printed: no run sheet is marked `status: next`."
+                     + (f"\nTo print one you've played, run this in the vault folder: \"./Print Session.command\" {played}" if played else ""))
         session = ready[0]
     if "run_sheet" not in sheets.get(session, {}):
         sys.exit(f"No run sheet found for session {session}.")
@@ -100,18 +104,21 @@ def obsidian_link(match):
 
 
 def add_wants(body):
-    """Under each name in Characters, add what they want, if their note says."""
+    """Under each name in Characters, add what they want, or a line to ask on if their note doesn't say."""
     head, found, rest = body.partition("## Characters\n")
     if not found:
         return body
     section, rest = re.split(r"(?=^## )", rest + "\n## ", maxsplit=1, flags=re.MULTILINE)
 
     def line(match):
-        note = VAULT / "Characters" / f"{match.group(1)}.md"
-        wants = read_note(note)[0].get("wants") if note.exists() else None
-        return match.group(0) + (f"\n    - *Wants:* {wants}" if wants else "")
+        note = VAULT / "Characters" / f"{match.group(1).split('/')[-1].strip()}.md"
+        if not note.exists():
+            return match.group(0)
+        meta, _ = read_note(note)
+        wants = f"*Wants:* {meta['wants']}" if meta.get("wants") else f"{PENCIL} Wants? Ask {meta.get('player') or 'them'}:"
+        return f"{match.group(0)}\n    - {wants}"
 
-    section = re.sub(r"^- \*\*\[\[([^\]|\\]+).*$", line, section, flags=re.MULTILINE)
+    section = re.sub(r"^[-*] +[*_]*\[\[([^\]|\\#]+).*$", line, section, flags=re.MULTILINE)
     return head + found + section + rest.removesuffix("\n## ")
 
 
@@ -138,7 +145,7 @@ def print_page(path, folder):
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={folder / ('chrome ' + path.stem)}",
                         f"--print-to-pdf={pdf}", page.as_uri()], capture_output=True, timeout=90)
         if not pdf.exists():
-            sys.exit("Chrome didn't make a PDF. Is Google Chrome installed?")
+            sys.exit(f"Chrome didn't make a PDF of {path.stem}. Try again; if it keeps failing, open Chrome once and let it finish updating.")
         pages = len(PdfReader(pdf).pages)
         if pages == 1:
             return pdf, size
@@ -167,6 +174,10 @@ def main():
     parser.add_argument("--no-open", action="store_true", help="don't open the PDF afterwards")
     args = parser.parse_args()
 
+    if not CHROME:
+        sys.exit("Nothing printed: Google Chrome isn't in Applications. Install it and try again.\n"
+                 "Or print from Obsidian: open each sheet and run Export to PDF from the command palette.\n"
+                 "That way leaves out what each character wants, so check their notes.")
     session, sheets = find_sheets(args.session)
     OUT.mkdir(exist_ok=True)
     out = OUT / f"Session {session}.pdf"

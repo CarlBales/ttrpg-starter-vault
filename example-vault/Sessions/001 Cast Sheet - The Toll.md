@@ -46,7 +46,7 @@ status: played
 ## Notes
 
 - ✎ they stole the Reeve's LEDGER. Oda led prayers under his window as cover
-- ✎ Pim made Hobb soup, he cried, forgot it by morning. Ana went quiet
+- ✎ Pim made Hobb soup, he cried, forgot it within the hour. Ana went quiet
 - ✎ Garrick told Maud all of it
 - ✎ never went to the steps, no fight
 - ✎ Stars: Ana the soup / Idris the voice / June telling Maud

@@ -21,9 +21,11 @@ views:
       - file.name
       - about
       - next_step
+    rowHeight: medium
     columnSize:
-      note.about: 300
-      note.next_step: 300
+      file.name: 160
+      note.about: 230
+      note.next_step: 220
   - type: table
     name: Other threads
     filters:

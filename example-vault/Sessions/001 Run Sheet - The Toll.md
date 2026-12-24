@@ -9,7 +9,7 @@ status: played
 
 **Get them to:** the empty shelves in Maud's cellar. Someone is stealing memories, and that's the larger story.
 **If it stalls:** Maud comes to them, with a jar that has one of their names on it.
-**Start:** morning market. The baker thanks Pim for the best meal of her life. Pim has never seen her before.
+**Start:** Wednesday morning, the market. The baker thanks Pim for the best meal of her life. Pim has never seen her before.
 
 ## Characters
 
@@ -31,7 +31,7 @@ status: played
 
 - [x] **[[The Reeve Sells the Jars|Forty jars are gone]].** Without them the bridge goes hungry. *Maud, or the dust*
 - [x] **[[The Bridge Takes More|It takes more when it's short]].** *Maud. Or the baker, from her gran*
-- [x] Carters come on Thursdays, after dark. *[[Hobb the Ferryman|Hobb]], the baker*
+- [x] Carters load a boat after dark. It leaves on Thursdays. *[[Hobb the Ferryman|Hobb]], the baker*
 - [x] The school roof cost more than the town has. *A proud roofer, the schoolteacher*
 - [ ] The bell is older than the bridge. *Hobb, or an inscription in the cellar*
 - [ ] A stolen memory feels like someone else's when it comes back. *Maud, the baker*

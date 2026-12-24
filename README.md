@@ -14,31 +14,33 @@ It's built around one session's cycle: plan it, run it, learn from it, plan the 
 | `blank-vault/` | Copy this to start a campaign |
 | `example-vault/` | The same vault with one invented session played, and the next one prepped |
 
+## What you need
+
+- **To write and plan:** [Obsidian](https://obsidian.md), with nothing extra installed.
+- **To print the sheets with a double-click:** a Mac, Google Chrome and [uv](https://docs.astral.sh/uv/).
+- **To print without those:** open each sheet in Obsidian on any computer, and run *Export to PDF* from the command palette. That way leaves out what each character wants, and a long sheet may run past one page.
+- **To check for mistakes:** uv, then `uv run _Tools/check.py` inside the vault.
+
+An AI coding assistant can do the upkeep. `CLAUDE.md` tells it how, and what to leave to you.
+
 ## Your first ten minutes
 
 1. **Copy** `blank-vault` somewhere, and rename the copy to your campaign.
 2. In Obsidian, choose **Open folder as vault** and pick it. Open `Start Here`.
-3. **Fill in `Campaign`:** one sentence, and what would end the larger story.
-4. **Add each character:** new note in `Characters`, then *Insert template* → *Character* from the command palette. Ask each player what their character wants.
-5. **Prep the first session:** new note in `Sessions` called `001 Prep - Title`, then *Insert template* → *Prep*. Change `000` to `001`.
-6. When the prep's done, make the two sheets the same way and double-click `Print Session`.
+3. **Fill in `Campaign`:** one sentence, and what would end the larger story. The rest can wait.
+4. **Add each character:** new note in `Characters`, then *Insert template* → *Character* from the command palette. Ask each player what their character wants. Leave `wants_served` blank until a session gives them some of it.
+5. **Make a thread or two:** new note in `Threads`, then *Insert template* → *Thread*. If something will get worse when nobody deals with it, set `state` to `threat`.
+6. **Prep the first session:** new note in `Sessions` called `001 Prep - Title`, then *Insert template* → *Prep*. Change `000` to `001`.
+7. **Make the two sheets** when the prep's done: `001 Run Sheet - Title` and `001 Cast Sheet - Title`, each from its template. Change `000` in both places. Then double-click `Print Session`.
 
-`How This Vault Works` has the rest. To see it all filled in, read the example's `Sessions` folder in this order: Prep, Run Sheet, Cast Sheet, Record, Status, then `002 Prep`.
+`How This Vault Works` has the rest. To see it all filled in, read the example's `Sessions` folder in this order: Prep, Run Sheet, Cast Sheet, Record, Status, then `002 Prep`. [The printed sheets](sample-sheets.pdf) show what you'd take to the table.
 
-## What you need
-
-- Obsidian, with nothing extra installed
-- To print: a Mac, Google Chrome and [uv](https://docs.astral.sh/uv/)
-- To check for mistakes: uv, then `uv run _Tools/check.py` inside the vault
-
-An AI coding assistant can do the upkeep. `CLAUDE.md` tells it how, and what to leave to you.
+The example's next session has a prep but no sheets yet, so double-clicking `Print Session` there prints nothing. To print the one that's been played, run `"./Print Session.command" 001` inside `example-vault`.
 
 ## Known problems
 
-- **Printing works only on a Mac** with Google Chrome and uv. Without Chrome it stops with a Python error.
-- **The checker misses some mistakes,** such as misspelled optional properties. It also rejects a few good notes: a person's `where` has to be a link, for example.
-- **The example contradicts itself in places,** such as whether the Reeve knows his ledger is gone.
-- **The steps above don't mention threads.** To track a danger, make a note in `Threads`, insert the *Thread* template and set `state` to `threat`.
+- **The one-click printing works only on a Mac.** Nobody has tried it on a Mac that's never had uv, or tried any of this on Windows.
+- **The checker doesn't look at Markdown-style links,** `[like this](Note.md)`. Use `[[Note Name]]`, which is what Obsidian writes.
 - **The word limits are first guesses,** and will move once the sheets have been used in play.
 
 ## How it was made
@@ -53,4 +55,4 @@ An AI coding assistant, Claude, wrote much of this vault, its tools and its inve
 
 ## Changing the vault itself
 
-Change `blank-vault`, then run `uv run test.py --sync`. It copies the shared parts to the example and tests both.
+Change `blank-vault`, then run `uv run test.py --sync`. It copies the shared parts to the example, tests both, and rebuilds `sample-sheets.pdf` if the example's sheets have changed.
